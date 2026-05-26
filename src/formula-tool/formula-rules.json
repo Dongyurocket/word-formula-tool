@@ -1,0 +1,11 @@
+{
+  "uprightFunctions": ["sin", "cos", "tan", "log", "ln", "exp", "max", "min", "arctan2"],
+  "uprightAbbreviations": ["RMSE", "SSIM", "CTI"],
+  "units": ["m", "km", "s", "min", "kg", "K", "Pa", "N", "J", "W"],
+  "replaceSymbols": {
+    "∘": "°"
+  },
+  "removeSpaceChars": ["\\u200B", "\\u2001", "\\u2003", "\\u2005"],
+  "autoFix": true,
+  "backupOriginal": true
+}

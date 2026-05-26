@@ -1,0 +1,61 @@
+# Local private documents and generated reports
+/private/
+
+# Scratch and build output
+/tmp/
+/dist/
+/bin/
+/obj/
+/.vs/
+
+# Real or generated Office/PDF artifacts
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+*.pdf
+*.rtf
+
+# Rendered pages and screenshots generated during verification
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+
+# Conversion outputs and logs
+conversion_log*.json
+gb310x_formula_check*.md
+render_check*.pdf
+formula-tool-work/
+render_check/
+mathml_gb310x/
+omml_source/
+failed-mathml/
+
+# Word/Office temporary lock files
+~$*
+*.tmp
+*.temp
+
+# Executables and debug symbols generated locally
+*.exe
+*.dll
+*.pdb
+
+# IDE and OS noise
+.idea/
+.vscode/
+*.suo
+*.user
+*.cache
+Thumbs.db
+Desktop.ini
+
+# Keep source-controlled third-party notices and XSLT resources
+!src/formula-tool/third_party/**/*.txt
+!src/formula-tool/third_party/**/LICENSE
+!src/formula-tool/third_party/**/*.XSL
+!src/formula-tool/third_party/**/*.xsl
