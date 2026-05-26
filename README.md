@@ -136,6 +136,17 @@ src/**
 
 `private/`、`tmp/`、`dist/`、真实 `.docx`、生成 `.pdf`、报告、日志和渲染图片都不应出现在可提交列表中。
 
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE) 开源。
+
+随仓库保留的第三方组件和参考代码按各自协议授权：
+
+- `chang-shuai/omml2mml`：Apache License 2.0。
+- `scalad/MathML2MathTypeEquation`：MIT License。
+
+更多说明见 [NOTICE](NOTICE) 和 `src/formula-tool/third_party/` 下的许可文件。
+
 ## 致谢
 
 感谢 `chang-shuai/omml2mml` 提供 OMML 到 MathML 的 XSLT 参考。

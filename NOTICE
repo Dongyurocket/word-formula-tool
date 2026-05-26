@@ -1,0 +1,18 @@
+Word Formula Tool
+Copyright 2026 Dongyurocket
+
+This project is licensed under the Apache License, Version 2.0.
+
+Third-party components and references:
+
+- OMML2MML.XSL from chang-shuai/omml2mml is distributed under the
+  Apache License, Version 2.0. See
+  src/formula-tool/third_party/omml2mml/LICENSE.
+
+- MathML2MathTypeEquation reference code from scalad/MathML2MathTypeEquation
+  is distributed under the MIT License. See
+  src/formula-tool/third_party/MathML2MathTypeEquation/LICENSE.
+
+Microsoft Word, Office, MathType, and related product names are trademarks
+of their respective owners. This project is not affiliated with or endorsed
+by Microsoft or MathType.

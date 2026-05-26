@@ -50,6 +50,8 @@ $refs = @(
 
 Copy-Item -LiteralPath (Join-Path $root "formula-rules.json") -Destination (Join-Path $dist "formula-rules.json") -Force
 Copy-Item -LiteralPath (Join-Path $root "third_party\omml2mml\OMML2MML.XSL") -Destination (Join-Path $dist "OMML2MML.XSL") -Force
+Copy-Item -LiteralPath (Join-Path $repo "LICENSE") -Destination (Join-Path $dist "LICENSE.txt") -Force
+Copy-Item -LiteralPath (Join-Path $repo "NOTICE") -Destination (Join-Path $dist "NOTICE.txt") -Force
 Copy-Item -LiteralPath (Join-Path $root "third_party\omml2mml\LICENSE") -Destination (Join-Path $dist "LICENSE-omml2mml.txt") -Force
 Copy-Item -LiteralPath (Join-Path $root "third_party\MathML2MathTypeEquation\LICENSE") -Destination (Join-Path $dist "LICENSE-MathML2MathTypeEquation.txt") -Force
 
