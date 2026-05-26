@@ -4,7 +4,7 @@
 
 - Windows。
 - Microsoft Word 桌面版，并允许 COM 自动化。
-- MathType，包含 `MT6.dll`。
+- MathType，包含 `MT6.dll`。MathType 需要由用户自行合法安装和授权，本项目不分发 MathType SDK 源码、`MT6.dll` 或其他 MathType 二进制文件。
 - .NET Framework 4.x 运行时和编译器。
 - LibreOffice 可选，仅在使用 `--render-pdf` 做 PDF 渲染验证时需要。
 
@@ -147,3 +147,4 @@ private\documents\test-runs\<timestamp>-fix\summary.csv
 - `convert` 会调用 Word 和 MathType，转换期间会使用剪贴板，请不要同时复制粘贴其他内容。
 - 长文档转换前建议关闭所有 Word 窗口。
 - 使用 `--render-pdf` 需要安装 LibreOffice。
+- 公开仓库和 release 包只包含本工具、许可文件和第三方开源资源，不应包含真实文档、转换报告或 MathType 程序文件。

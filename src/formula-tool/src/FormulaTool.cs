@@ -19,7 +19,7 @@ namespace FormulaTool
 {
     internal static class Program
     {
-        private const string ToolVersion = "1.0.0";
+        private const string ToolVersion = "1.0.1";
 
         [STAThread]
         private static int Main(string[] args)
@@ -1787,7 +1787,7 @@ namespace FormulaTool
             sb.AppendLine();
             sb.AppendLine("## Acknowledgements");
             sb.AppendLine();
-            sb.AppendLine("Thanks to `chang-shuai/omml2mml` for the OMML to MathML XSLT reference and `scalad/MathML2MathTypeEquation` for the MathType SDK conversion reference.");
+            sb.AppendLine("Thanks to `chang-shuai/omml2mml` for the OMML to MathML XSLT reference and `scalad/MathML2MathTypeEquation` for the MathML to MathType conversion reference.");
             File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));
         }
 

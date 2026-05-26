@@ -1,6 +1,6 @@
 # 架构说明
 
-本工具以 MathML 作为中间层。它不会直接在 Word 中盲目替换公式，而是先读取 `.docx` 包中的 OMML，转换为 MathML，完成规范化后，再通过 MathType SDK 和 Word COM 写回 MathType OLE 公式。
+本工具以 MathML 作为中间层。它不会直接在 Word 中盲目替换公式，而是先读取 `.docx` 包中的 OMML，转换为 MathML，完成规范化后，再通过用户本机已安装的 MathType 和 Word COM 写回 MathType OLE 公式。
 
 ## 处理流程
 
@@ -18,7 +18,7 @@
    - 配置的缩写正体；
    - 不嵌入变量名的单位正体；
    - 对中文说明性下标、疑似缺少数值与单位空格、矢量样式等问题生成警告。
-6. 使用 MathType SDK 将 MathML 转换为剪贴板中的 OLE 数据。
+6. 通过最小 P/Invoke 互操作层调用用户本机的 `MT6.dll`，将 MathML 转换为剪贴板中的 OLE 数据。
 7. 使用 Word COM 将每个 Word OMath 替换为 MathType OLE 对象。
 8. 后处理残留的普通星号标记，例如被拆成公式的 `A*` 算法名。
 9. 验证 DOCX 包结构、剩余 OMML 数量、OLE 对象数量、特殊字符、Word 可打开性，以及可选的 PDF 渲染结果。
@@ -28,7 +28,7 @@
 当前实现位于 `src/formula-tool/src`，兼容 .NET Framework 编译环境。
 
 - `FormulaTool.cs`：命令行、双击模式、DOCX 扫描、MathML 转换、清理、GB 规则、Word/MathType 转换、验证和报告生成。
-- `MathTypeNativeSdk.cs`：MathType SDK P/Invoke 定义，来源于参考 SDK 示例并做了适配。
+- `MathTypeNativeSdk.cs`：调用用户本机已安装 MathType/`MT6.dll` 所需的最小 P/Invoke 定义。本项目不分发 MathType SDK 源码或 MathType 二进制文件。
 - `MathTypeEquationAdapter.cs`：MathML 到 MathType 的转换适配层，参考 MathML2MathTypeEquation 项目。
 - `formula-rules.json`：默认规则配置。
 - `third_party/`：第三方 XSLT 和许可文件。
@@ -51,7 +51,7 @@
 `convert`：
 
 - 先做与 `fix` 相同的包级清理；
-- 再调用 Word COM 和 MathType SDK 转为 OLE 公式；
+- 再调用 Word COM 和本机 MathType 转为 OLE 公式；
 - 适合生成最终 MathType 版本。
 
 `verify`：
@@ -76,7 +76,7 @@ Errors: 0
 
 ## 已知限制
 
-- Word COM 和 MathType SDK 自动化需要 Windows 交互式桌面会话。
+- Word COM 和 MathType 自动化需要 Windows 交互式桌面会话。
 - Word 忙碌时可能拒绝 COM 调用；工具已经对关键保存和计数操作做了重试，但长文档转换前仍建议关闭 Word。
 - 规则检查偏保守。存在歧义的排版问题会报告为警告，不会擅自修改。
 - PDF 渲染由 LibreOffice 完成，页数和 Word 可能因排版引擎差异而不同。

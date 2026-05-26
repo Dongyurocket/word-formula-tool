@@ -1,4 +1,8 @@
 ﻿using System;
+// Portions of this adapter are derived from scalad/MathML2MathTypeEquation,
+// which is licensed under the MIT License. See
+// src/formula-tool/third_party/MathML2MathTypeEquation/LICENSE.
+
 using System.Text;
 using System.IO;
 using System.Runtime.InteropServices;

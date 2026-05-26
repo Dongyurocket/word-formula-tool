@@ -33,6 +33,8 @@ private/
 3. 如果需要 PDF 渲染验证，安装 LibreOffice。
 4. 在项目根目录执行：
 
+MathType 是外部商业软件，需要用户自行合法安装和授权。本项目不分发 MathType SDK 源码、`MT6.dll` 或任何 MathType 二进制文件，只在运行时调用本机已安装的 MathType。
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File src\formula-tool\build.ps1
 ```
@@ -225,6 +227,7 @@ MathType SDK conversion failed
 
 - 确认 MathType 已安装。
 - 确认 `MT6.dll` 位于 `C:\Program Files (x86)\MathType\System\64` 或相近目录。
+- 确认当前机器上的 MathType 授权和版本允许本地自动化调用。
 - 关闭 Word 和 MathType 后重试。
 - 先使用 `--limit 1` 做抽样转换，定位是否某个公式触发失败。
 

@@ -13,6 +13,11 @@ Third-party components and references:
   is distributed under the MIT License. See
   src/formula-tool/third_party/MathML2MathTypeEquation/LICENSE.
 
+This project does not redistribute MathType SDK source code, MT6.dll, or any
+MathType binary component. MathType conversion uses minimal interoperability
+declarations to call a user-installed and separately licensed MathType
+installation at runtime.
+
 Microsoft Word, Office, MathType, and related product names are trademarks
 of their respective owners. This project is not affiliated with or endorsed
 by Microsoft or MathType.

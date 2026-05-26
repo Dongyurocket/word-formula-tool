@@ -21,7 +21,7 @@
 
 - Windows。
 - Microsoft Word 桌面版，并允许 COM 自动化。
-- MathType，包含 `MT6.dll`。
+- MathType，包含 `MT6.dll`。MathType 是外部商业软件，本项目不随包分发 MathType SDK 源码、`MT6.dll` 或任何 MathType 二进制文件；使用转换功能前请自行合法安装并授权。
 - .NET Framework 4.x 编译器或开发工具。
 - LibreOffice 可选，仅在使用 `--render-pdf` 做 PDF 渲染验证时需要。
 
@@ -145,10 +145,12 @@ src/**
 - `chang-shuai/omml2mml`：Apache License 2.0。
 - `scalad/MathML2MathTypeEquation`：MIT License。
 
+本项目只声明调用用户本机已安装 MathType/`MT6.dll` 所需的最小互操作接口，不包含 MathType 官方 SDK 示例源码或 MathType 程序文件。
+
 更多说明见 [NOTICE](NOTICE) 和 `src/formula-tool/third_party/` 下的许可文件。
 
 ## 致谢
 
 感谢 `chang-shuai/omml2mml` 提供 OMML 到 MathML 的 XSLT 参考。
 
-感谢 `scalad/MathML2MathTypeEquation` 提供 MathType SDK 转换参考。
+感谢 `scalad/MathML2MathTypeEquation` 提供 MathML 到 MathType 转换参考。
